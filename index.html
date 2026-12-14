@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasySports</title>
+  <link rel="icon" href="assets/logo-icono.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#inicio" aria-label="EasySports, inicio">
+      <img src="assets/logo-icono.png" alt="">
+      <img class="word" src="assets/logo-texto.png" alt="EasySports">
+    </a>
+    <div class="top-right">
+      <details id="notes">
+        <summary aria-label="Avisos">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 22h4"/></svg>
+          <b id="notes-count" class="count"></b>
+        </summary>
+        <div id="notes-list" class="dropdown"></div>
+      </details>
+      <span id="user-avatar"></span>
+      <select id="user" aria-label="Ver como (demo)" title="Demo: cambia de usuario"></select>
+    </div>
+  </header>
+
+  <div id="layout" class="layout">
+    <div class="side">
+      <nav id="nav"></nav>
+      <h3>Deportes</h3>
+      <nav id="sports"></nav>
+      <p class="side-note">¡Muévete, conoce gente y disfruta del deporte!</p>
+    </div>
+    <main id="main"></main>
+    <aside id="aside"></aside>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Esta aplicación necesita JavaScript.</noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
