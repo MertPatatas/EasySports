@@ -14,13 +14,13 @@ mostrarPassword.addEventListener("click", function () {
     if (password.type === "password") {
 
         password.type = "text";
-        iconoPassword.className = "bi bi-eye-slash";
+        iconoPassword.className = "bi bi-eye-slash"; // Con bi eye-slash se muestra el icono de ojo tachado
         mostrarPassword.setAttribute("aria-label", "Ocultar contraseña");
 
     } else {
 
         password.type = "password";
-        iconoPassword.className = "bi bi-eye";
+        iconoPassword.className = "bi bi-eye"; // Con bi eye se muestra el icono de ojo normal
         mostrarPassword.setAttribute("aria-label", "Mostrar contraseña");
 
     }
