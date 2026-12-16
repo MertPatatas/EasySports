@@ -144,6 +144,18 @@
     color: white;
 }
 
+/* el texto de ejemplo de los campos en gris clarito para que se vea */
+.modo-oscuro input::placeholder,
+.modo-oscuro textarea::placeholder {
+    color: #cbd5e1;
+    opacity: 1;
+}
+
+/* los botones de google y apple tampoco se leian */
+.modo-oscuro .btn-social {
+    color: white;
+}
+
 .modo-oscuro .subtitulo,
 .modo-oscuro .input-group-text,
 .modo-oscuro .boton-password {
