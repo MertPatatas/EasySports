@@ -81,29 +81,43 @@ botonesPendientes.forEach(function (boton) {
 
 });
 
-// Cambiar entre iniciar sesion y crear cuenta
+// Cambiar entre iniciar sesion, crear cuenta y recuperar contraseña
 
 const panelLogin = document.getElementById("panelLogin");
 const panelRegistro = document.getElementById("panelRegistro");
+const panelRecuperar = document.getElementById("panelRecuperar");
 
-function mostrarPanel(registro) {
+// nombre puede ser "login", "registro" o "recuperar"
+function mostrarPanel(nombre) {
 
-    panelLogin.hidden = registro;
-    panelRegistro.hidden = !registro;
+    panelLogin.hidden = nombre !== "login";
+    panelRegistro.hidden = nombre !== "registro";
+    panelRecuperar.hidden = nombre !== "recuperar";
 
     // limpiamos los mensajes al cambiar
     mensaje.textContent = "";
     mensajeRegistro.textContent = "";
+    mensajeRecuperar.textContent = "";
+
+    // la caja de recuperar vuelve a estar como al principio
+    recuperarForm.hidden = false;
+    correoEnviado.hidden = true;
+
+    // si ya habia escrito un correo en el login lo pasamos
+    if (nombre === "recuperar" && usuario.value.includes("@")) {
+        recCorreo.value = usuario.value.trim();
+    }
 
     // ponemos el foco en el primer campo de la caja nueva
-    document.getElementById(registro ? "regNombre" : "usuario").focus();
+    const primerCampo = { login: "usuario", registro: "regNombre", recuperar: "recCorreo" };
+    document.getElementById(primerCampo[nombre]).focus();
 
 }
 
 document.querySelectorAll(".ir-registro").forEach(function (boton) {
 
     boton.addEventListener("click", function () {
-        mostrarPanel(true);
+        mostrarPanel("registro");
     });
 
 });
@@ -111,8 +125,60 @@ document.querySelectorAll(".ir-registro").forEach(function (boton) {
 document.querySelectorAll(".ir-login").forEach(function (boton) {
 
     boton.addEventListener("click", function () {
-        mostrarPanel(false);
+        mostrarPanel("login");
     });
+
+});
+
+document.querySelectorAll(".ir-recuperar").forEach(function (boton) {
+
+    boton.addEventListener("click", function () {
+        mostrarPanel("recuperar");
+    });
+
+});
+
+// Formulario de recuperar contraseña
+
+const recuperarForm = document.getElementById("recuperarForm");
+const recCorreo = document.getElementById("recCorreo");
+const mensajeRecuperar = document.getElementById("mensajeRecuperar");
+const correoEnviado = document.getElementById("correoEnviado");
+const correoDestino = document.getElementById("correoDestino");
+const reenviar = document.getElementById("reenviar");
+
+recuperarForm.addEventListener("submit", function (evento) {
+
+    evento.preventDefault();
+
+    if (recCorreo.value.trim() === "") {
+
+        mensajeRecuperar.textContent = "Escribe tu correo electrónico.";
+        return;
+
+    }
+
+    if (!recCorreo.checkValidity()) {
+
+        mensajeRecuperar.textContent = "El correo no es válido.";
+        return;
+
+    }
+
+    // de momento no se envia de verdad, solo enseñamos el aviso
+    correoDestino.textContent = recCorreo.value.trim();
+    recuperarForm.hidden = true;
+    correoEnviado.hidden = false;
+
+});
+
+// volver a escribir el correo
+reenviar.addEventListener("click", function () {
+
+    correoEnviado.hidden = true;
+    recuperarForm.hidden = false;
+    mensajeRecuperar.textContent = "";
+    recCorreo.focus();
 
 });
 

@@ -180,7 +180,9 @@ function aplicarLecturaBionica() {
 
                     const mitad = Math.ceil(palabra.length / 2);
 
-                    const negrita = document.createElement("span");
+                    // usamos b y no span, porque algunos span de la pagina
+                    // van en bloque y partian las palabras en dos lineas
+                    const negrita = document.createElement("b");
 
                     negrita.className = "bionica";
 

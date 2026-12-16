@@ -192,7 +192,7 @@
                                 </div>
 
                                 <button type="button"
-                                        class="enlace pendiente">
+                                        class="enlace ir-recuperar">
                                     ¿Olvidaste tu contraseña?
                                 </button>
 
@@ -373,6 +373,71 @@
 
                             <button type="button" class="enlace enlace-registro ir-login">
                                 Iniciar sesión
+                            </button>
+                        </p>
+
+                        </div>
+
+                        <!-- Panel de recuperar contraseña -->
+                        <div class="panel" id="panelRecuperar" hidden>
+
+                        <h2>¿Olvidaste tu contraseña?</h2>
+
+                        <p class="subtitulo">
+                            Escribe tu correo y te enviamos un enlace para crear una nueva.
+                        </p>
+
+                        <form id="recuperarForm" novalidate>
+
+                            <!-- Correo -->
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="recCorreo"
+                                       placeholder="Correo electrónico"
+                                       aria-label="Correo electrónico"
+                                       autocomplete="email"
+                                       required>
+                            </div>
+
+                            <!-- Botón de enviar -->
+                            <button type="submit"
+                                    class="btn btn-login w-100 mt-3">
+
+                                Enviar enlace
+
+                            </button>
+
+                            <p id="mensajeRecuperar" class="mensaje" role="status"></p>
+
+                        </form>
+
+                        <!-- esto sale cuando se ha enviado el correo -->
+                        <div class="correo-enviado" id="correoEnviado" hidden>
+
+                            <i class="bi bi-envelope-check"></i>
+
+                            <p>
+                                Te hemos enviado un correo a
+                                <strong id="correoDestino"></strong>.
+                                Revisa también la carpeta de spam.
+                            </p>
+
+                            <button type="button" class="enlace" id="reenviar">
+                                ¿No te ha llegado? Enviar otra vez
+                            </button>
+
+                        </div>
+
+                        <!-- Volver al login -->
+                        <p class="registro">
+                            <button type="button" class="enlace enlace-registro ir-login">
+                                <i class="bi bi-arrow-left"></i>
+                                Volver a iniciar sesión
                             </button>
                         </p>
 

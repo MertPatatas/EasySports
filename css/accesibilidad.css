@@ -214,6 +214,28 @@
     color: #93c5fd;
 }
 
+/* el boton iniciar sesion de arriba se queda blanco como en modo claro */
+.modo-oscuro .btn-outline-light {
+    color: white;
+    border-color: white;
+}
+
+.modo-oscuro .btn-outline-light:hover {
+    color: #0f172a;
+}
+
+/* aviso de correo enviado en verde oscuro */
+.modo-oscuro .correo-enviado {
+    background-color: #14532d;
+    border-color: #22c55e;
+    color: white;
+}
+
+/* el enlace azul no se leia sobre el verde */
+.modo-oscuro .correo-enviado .enlace {
+    color: #bbf7d0;
+}
+
 
 /* ALTO CONTRASTE */
 
@@ -261,8 +283,99 @@
     border: 1px solid white;
 }
 
+/* sin cuadro negro detras, solo una sombra para que el texto se lea bien */
 .alto-contraste .presentacion {
+    text-shadow: 0 2px 6px black;
+}
+
+/* el boton de restablecer se quedaba gris con letra negra */
+.alto-contraste #restablecer {
+    background-color: yellow;
+    color: black;
+}
+
+/* aviso de correo enviado en negro con borde blanco */
+.alto-contraste .correo-enviado {
     background-color: black;
+    border-color: white;
+    color: white;
+}
+
+.alto-contraste .correo-enviado i {
+    color: yellow;
+}
+
+/* login: los botones que parecen enlaces se quedan sin fondo amarillo */
+.alto-contraste button.nav-link,
+.alto-contraste button.enlace {
+    background-color: transparent;
+    color: yellow;
+}
+
+/* textos grises e iconos que no se veian sobre negro */
+.alto-contraste input::placeholder,
+.alto-contraste textarea::placeholder {
+    color: white;
+    opacity: 1;
+}
+
+.alto-contraste .subtitulo,
+.alto-contraste .separador,
+.alto-contraste .input-group-text,
+.alto-contraste .boton-password {
+    color: white;
+}
+
+/* el campo ya tiene borde por fuera, quitamos el de dentro */
+.alto-contraste .input-group {
+    border-color: white;
+}
+
+.alto-contraste .input-group input {
+    border: none;
+}
+
+/* el logo con el lema en claro, igual que en modo oscuro */
+.alto-contraste .logo-claro {
+    display: none !important;
+}
+
+.alto-contraste .logo-oscuro {
+    display: block !important;
+}
+
+/* pagina principal */
+
+/* botones amarillos con letra negra */
+.alto-contraste .btn:not([class*="btn-"]) {
+    color: black;
+}
+
+.alto-contraste .btn.ghost {
+    background-color: black;
+    color: yellow;
+    border-color: yellow;
+}
+
+/* opcion marcada del menu de la izquierda */
+.alto-contraste .side nav a:hover,
+.alto-contraste .side nav a.on {
+    background-color: black;
+    outline: 2px solid yellow;
+}
+
+/* buscador, etiquetas, corazon y chat que se quedaban en blanco */
+.alto-contraste .hero-search,
+.alto-contraste .chip-tag,
+.alto-contraste .fav,
+.alto-contraste .chat-list a.on {
+    background-color: black;
+    color: white;
+    border: 1px solid white;
+}
+
+.alto-contraste #toast {
+    color: black;
 }
 
 
@@ -287,10 +400,22 @@
 
 /* RESALTAR ENLACES */
 
-.resaltar-enlaces a {
+/* tambien los botones que hacen de enlace en el login */
+.resaltar-enlaces a,
+.resaltar-enlaces .nav-link,
+.resaltar-enlaces .enlace {
     text-decoration: underline !important;
     text-decoration-thickness: 2px;
     font-weight: bold;
+}
+
+/* las tarjetas enteras son enlaces, subrayar todo queda feo */
+/* asi que les ponemos un borde de color */
+.resaltar-enlaces a.event {
+    text-decoration: none !important;
+    font-weight: normal;
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
 }
 
 

@@ -394,6 +394,34 @@ body {
     text-decoration: none;
 }
 
+/* aviso de correo enviado al recuperar la contraseña */
+
+.correo-enviado {
+    text-align: center;
+    padding: 18px;
+    border-radius: 12px;
+    background-color: #ecfdf3;
+    border: 1px solid #a7f3c4;
+}
+
+.correo-enviado i {
+    font-size: 42px;
+    color: var(--verde-boton);
+}
+
+.correo-enviado p {
+    margin: 8px 0 10px;
+    font-size: 15px;
+}
+
+.correo-enviado strong {
+    word-break: break-all;
+}
+
+#panelRecuperar .registro i {
+    margin-right: 4px;
+}
+
 #mensaje,
 .mensaje {
     text-align: center;
