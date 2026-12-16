@@ -100,8 +100,7 @@
           <p class="hero-motto">Juega<br>Comparte<br>Disfruta</p>
         </div>
         ${section('Pistas disponibles cerca de ti', `<div class="courts">${COURTS.slice(0, 4).map(courtCard).join('')}</div>`, '<a href="#pistas">Ver todas →</a>')}
-        ${section('Actividades a las que puedes apuntarte', open.length ? `<div class="grid2">${open.map(eventCard).join('')}</div>` : empty('No hay actividades abiertas. Crea la primera.'), '<a href="#explorar">Ver todas →</a>')}
-        ${section('Deportes populares', `<div class="chips">${['padel', 'tenis', 'futbolsala', 'baloncesto', 'running', 'fitness', 'senderismo', 'ciclismo'].map((id) => `<a class="chip" href="#explorar?deporte=${id}">${badge(id, 16)}${sport(id).name}</a>`).join('')}</div>`)}`;
+        ${section('Actividades a las que puedes apuntarte', open.length ? `<div class="grid2">${open.map(eventCard).join('')}</div>` : empty('No hay actividades abiertas. Crea la primera.'), '<a href="#explorar">Ver todas →</a>')}`;
     },
 
     explorar(_, params) {
