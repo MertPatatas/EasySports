@@ -151,6 +151,53 @@
     opacity: 1;
 }
 
+/* en modo oscuro cambiamos el logo por el que tiene el lema en claro */
+.logo-oscuro {
+    display: none !important;
+}
+
+.modo-oscuro .logo-claro {
+    display: none !important;
+}
+
+.modo-oscuro .logo-oscuro {
+    display: block !important;
+}
+
+/* pagina principal: cosas que en modo oscuro se quedaban blancas o sin leerse */
+
+/* el boton azul se pone clarito, asi que el texto va oscuro */
+.modo-oscuro .btn,
+.modo-oscuro .hero-search button {
+    color: #0f172a;
+}
+
+.modo-oscuro .btn.ghost {
+    background-color: #1e293b;
+    color: #93c5fd;
+}
+
+/* menu de la izquierda, la opcion marcada y al pasar el raton */
+.modo-oscuro .side nav a:hover,
+.modo-oscuro .side nav a.on {
+    background-color: #334155;
+}
+
+/* buscador, etiquetas de las pistas, corazon, estrellas y chat */
+.modo-oscuro .hero-search,
+.modo-oscuro .chip-tag,
+.modo-oscuro .fav,
+.modo-oscuro .stars button,
+.modo-oscuro .chat-list a.on {
+    background-color: #1e293b;
+    color: white;
+}
+
+/* el aviso de abajo salia blanco sobre blanco */
+.modo-oscuro #toast {
+    color: #0f172a;
+}
+
 /* los botones de google y apple tampoco se leian */
 .modo-oscuro .btn-social {
     color: white;
