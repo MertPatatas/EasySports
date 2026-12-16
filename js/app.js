@@ -118,7 +118,7 @@
     },
 
     pistas() {
-      return `<h1>Buscar pistas</h1><div class="courts wrap">${[...COURTS].sort((a, b) => a.km - b.km).map(courtCard).join('')}</div>`;
+      return `<h1>Pistas</h1><div class="courts wrap">${[...COURTS].sort((a, b) => a.km - b.km).map(courtCard).join('')}</div>`;
     },
 
     pista(id) {
@@ -233,7 +233,7 @@
 
   function chrome(route) {
     const unread = store.state.events.reduce((n, e) => n + store.unread(e), 0);
-    const links = [['inicio', 'home', 'Inicio'], ['pistas', 'search', 'Buscar pistas'], ['crear', 'plus', 'Crear actividad'], ['mensajes', 'chat', 'Mensajes'], ['perfil', 'user', 'Perfil']];
+    const links = [['inicio', 'home', 'Inicio'], ['pistas', 'search', 'Pistas'], ['crear', 'plus', 'Crear actividad'], ['mensajes', 'chat', 'Mensajes'], ['perfil', 'user', 'Perfil']];
     $('#nav').innerHTML = links.map(([r, i, label]) => `<a href="#${r}" class="${route === r ? 'on' : ''}">${icon(i)}<span>${label}</span>${r === 'mensajes' && unread ? `<b class="count">${unread}</b>` : ''}</a>`).join('');
     $('#sports').innerHTML = Object.entries(SPORTS).filter(([id]) => id !== 'otro').map(([id, s]) => `<a href="#explorar?deporte=${id}">${icon(id, 18)}<span>${s.name}</span></a>`).join('');
     const notes = store.notifications();

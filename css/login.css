@@ -30,20 +30,21 @@ body {
 
 .navbar {
     background-color: var(--azul-marino);
-    min-height: 85px;
+    min-height: 65px;
+    padding: 6px 0;
 }
 
 .navbar-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 30px;
+    gap: 10px;
+    font-size: 26px;
     font-weight: bold;
     color: white;
 }
 
 .navbar-brand img {
-    width: 65px;
+    width: 48px;
 }
 
 .nav-link {
@@ -57,7 +58,7 @@ body {
 }
 
 .botones-menu .btn {
-    padding: 12px 22px;
+    padding: 8px 20px;
     border-radius: 12px;
     font-weight: bold;
 }
@@ -75,7 +76,7 @@ body {
 /* Imagen de fondo */
 
 .fondo-login {
-    min-height: calc(100vh - 85px);
+    min-height: calc(100vh - 65px);
 
     background-image:
         linear-gradient(
@@ -87,10 +88,12 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    /* el fondo va pegado a la pantalla, asi no se mueve al cambiar de caja */
+    background-attachment: fixed;
 
     display: flex;
     align-items: center;
-    padding: 50px 0;
+    padding: 15px 0;
 }
 
 /* Texto promocional */
@@ -122,29 +125,121 @@ body {
     background-color: rgba(255, 255, 255, 0.98);
     border: none;
     border-radius: 25px;
-    padding: 35px 45px;
+    padding: 28px 45px;
     max-width: 560px;
     margin: auto;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
 }
 
+/* las cajas van debajo del logo y se centran en el hueco que queda */
+.paneles {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* al cambiar de caja aparece poco a poco */
+.panel:not([hidden]) {
+    animation: aparecer 0.35s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* si el usuario no quiere animaciones las quitamos */
+@media (prefers-reduced-motion: reduce) {
+    .panel:not([hidden]) {
+        animation: none;
+    }
+}
+
+/* en pantallas grandes la caja ocupa casi todo el alto */
+@media (min-width: 992px) {
+    .fondo-login {
+        padding: 30px 0;
+    }
+
+    .tarjeta-login {
+        min-height: calc(100vh - 65px - 60px);
+    }
+}
+
+/* si la pantalla es bajita encogemos un poco para que quepa */
+@media (min-width: 992px) and (max-height: 760px) {
+    .fondo-login {
+        padding: 15px 0;
+    }
+
+    .tarjeta-login {
+        min-height: calc(100vh - 65px - 30px);
+        padding: 18px 45px;
+    }
+
+    .tarjeta-login .logo-login {
+        margin-bottom: 4px;
+    }
+}
+
+/* la caja de registro tiene mas campos, la apretamos un poco */
+/* asi mide lo mismo que la de login y no empuja nada */
+@media (min-width: 992px) {
+    #panelRegistro .subtitulo {
+        margin-bottom: 10px;
+    }
+
+    #panelRegistro .input-group {
+        min-height: 40px;
+    }
+
+    #panelRegistro .opciones-login {
+        margin: 8px 0 10px;
+    }
+
+    #panelRegistro .separador {
+        margin: 10px 0 6px;
+    }
+
+    #panelRegistro .btn-social {
+        margin-bottom: 0;
+    }
+}
+
 .logo-login {
     display: block;
-    width: 260px;
+    /* el logo crece segun lo alta que sea la pantalla */
+    width: clamp(150px, 26vh, 250px);
     max-width: 100%;
-    margin: 0 auto 25px;
+    margin: 0 auto 8px;
+}
+
+/* el logo va siempre en el mismo sitio, en las dos cajas */
+@media (min-width: 992px) {
+    .tarjeta-login .logo-login {
+        margin-top: clamp(0px, 20vh - 142px, 50px);
+    }
 }
 
 .tarjeta-login h2 {
     text-align: center;
-    font-size: 32px;
+    font-size: 26px;
     font-weight: bold;
+    margin-bottom: 4px;
 }
 
 .subtitulo {
     text-align: center;
     color: #475569;
-    margin-bottom: 25px;
+    margin-bottom: 14px;
 }
 
 /* Campos del formulario */
@@ -153,7 +248,7 @@ body {
     border: 1px solid var(--gris);
     border-radius: 12px;
     overflow: hidden;
-    min-height: 53px;
+    min-height: 44px;
 }
 
 .input-group-text {
@@ -195,7 +290,7 @@ body {
     justify-content: space-between;
     gap: 12px;
     font-size: 14px;
-    margin: 20px 0 30px;
+    margin: 12px 0 16px;
 }
 
 .form-check-input:checked {
@@ -218,8 +313,8 @@ body {
     color: white;
     border: none;
     border-radius: 13px;
-    padding: 14px;
-    font-size: 18px;
+    padding: 10px;
+    font-size: 17px;
     font-weight: bold;
 }
 
@@ -234,7 +329,7 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
-    margin: 22px 0 15px;
+    margin: 14px 0 10px;
     color: #64748b;
     font-size: 14px;
 }
@@ -257,8 +352,8 @@ body {
     width: 100%;
     border: 1px solid var(--gris);
     border-radius: 12px;
-    padding: 11px;
-    margin-bottom: 10px;
+    padding: 8px;
+    margin-bottom: 8px;
     font-weight: 600;
     color: var(--texto);
 }
@@ -289,7 +384,7 @@ body {
 
 .registro {
     text-align: center;
-    margin: 20px 0 0;
+    margin: 12px 0 0;
     font-size: 15px;
 }
 
@@ -299,14 +394,16 @@ body {
     text-decoration: none;
 }
 
-#mensaje {
+#mensaje,
+.mensaje {
     text-align: center;
     color: var(--azul);
     font-size: 14px;
     margin-bottom: 0;
 }
 
-#mensaje:not(:empty) {
+#mensaje:not(:empty),
+.mensaje:not(:empty) {
     margin-top: 15px;
 }
 
@@ -315,7 +412,7 @@ body {
 @media (max-width: 991px) {
 
     .navbar {
-        min-height: 75px;
+        min-height: 60px;
     }
 
     .navbar-brand {
@@ -335,7 +432,7 @@ body {
     }
 
     .fondo-login {
-        min-height: calc(100vh - 75px);
+        min-height: calc(100vh - 60px);
         padding: 35px 0;
     }
 

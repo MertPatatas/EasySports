@@ -70,11 +70,11 @@
                     </ul>
 
                     <div class="d-flex gap-3 botones-menu">
-                        <a href="#formulario" class="btn btn-outline-light">
+                        <a href="#formulario" class="btn btn-outline-light ir-login">
                             Iniciar sesión
                         </a>
 
-                        <button class="btn btn-registro pendiente">
+                        <button type="button" class="btn btn-registro ir-registro">
                             Crear cuenta
                         </button>
                     </div>
@@ -116,6 +116,12 @@
                              class="logo-login"
                              alt="EasySports">
 
+                        <!-- aqui van las dos cajas, el logo se queda fuera para que no se mueva -->
+                        <div class="paneles">
+
+                        <!-- Panel de iniciar sesion -->
+                        <div class="panel" id="panelLogin">
+
                         <h2>Iniciar sesión</h2>
 
                         <p class="subtitulo">
@@ -125,7 +131,7 @@
                         <form id="loginForm">
 
                             <!-- Usuario -->
-                            <div class="input-group mb-3">
+                            <div class="input-group mb-2">
 
                                 <span class="input-group-text">
                                     <i class="bi bi-envelope"></i>
@@ -142,7 +148,7 @@
                             </div>
 
                             <!-- Contraseña -->
-                            <div class="input-group mb-3">
+                            <div class="input-group mb-2">
 
                                 <span class="input-group-text">
                                     <i class="bi bi-lock"></i>
@@ -226,10 +232,148 @@
                         <p class="registro">
                             ¿Aún no tienes cuenta?
 
-                            <button class="enlace enlace-registro pendiente">
+                            <button type="button" class="enlace enlace-registro ir-registro">
                                 Crear cuenta
                             </button>
                         </p>
+
+                        </div>
+
+                        <!-- Panel de crear cuenta -->
+                        <div class="panel" id="panelRegistro" hidden>
+
+                        <h2>Crear cuenta</h2>
+
+                        <p class="subtitulo">
+                            Únete y empieza a moverte hoy mismo.
+                        </p>
+
+                        <form id="registroForm" novalidate>
+
+                            <!-- Nombre -->
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">
+                                    <i class="bi bi-person"></i>
+                                </span>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="regNombre"
+                                       placeholder="Nombre y apellidos"
+                                       aria-label="Nombre y apellidos"
+                                       autocomplete="name"
+                                       required>
+                            </div>
+
+                            <!-- Correo -->
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="regCorreo"
+                                       placeholder="Correo electrónico"
+                                       aria-label="Correo electrónico"
+                                       autocomplete="email"
+                                       required>
+                            </div>
+
+                            <!-- Contraseña -->
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+
+                                <input type="password"
+                                       class="form-control"
+                                       id="regPassword"
+                                       placeholder="Contraseña"
+                                       aria-label="Contraseña"
+                                       autocomplete="new-password"
+                                       required>
+
+                                <button type="button"
+                                        class="btn boton-password"
+                                        id="mostrarRegPassword"
+                                        aria-label="Mostrar contraseña">
+
+                                    <i class="bi bi-eye" id="iconoRegPassword"></i>
+
+                                </button>
+                            </div>
+
+                            <!-- Repetir contraseña -->
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock-fill"></i>
+                                </span>
+
+                                <input type="password"
+                                       class="form-control"
+                                       id="regPassword2"
+                                       placeholder="Repite la contraseña"
+                                       aria-label="Repite la contraseña"
+                                       autocomplete="new-password"
+                                       required>
+                            </div>
+
+                            <!-- Terminos -->
+                            <div class="opciones-login">
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           id="terminos">
+
+                                    <label class="form-check-label" for="terminos">
+                                        Acepto los términos y condiciones
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Botón de crear cuenta -->
+                            <button type="submit"
+                                    class="btn btn-login w-100">
+
+                                Crear cuenta
+
+                            </button>
+
+                            <p id="mensajeRegistro" class="mensaje" role="status"></p>
+
+                        </form>
+
+                        <!-- Separador -->
+                        <div class="separador">
+                            <span>O regístrate con</span>
+                        </div>
+
+                        <!-- Google y Apple en una fila -->
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-social pendiente">
+                                <i class="bi bi-google icono-google"></i>
+                                Google
+                            </button>
+
+                            <button type="button" class="btn btn-social pendiente">
+                                <i class="bi bi-apple"></i>
+                                Apple
+                            </button>
+                        </div>
+
+                        <!-- Volver al login -->
+                        <p class="registro">
+                            ¿Ya tienes cuenta?
+
+                            <button type="button" class="enlace enlace-registro ir-login">
+                                Iniciar sesión
+                            </button>
+                        </p>
+
+                        </div>
+
+                        </div>
 
                     </div>
 
