@@ -167,7 +167,8 @@
 /* pagina principal: cosas que en modo oscuro se quedaban blancas o sin leerse */
 
 /* el boton azul se pone clarito, asi que el texto va oscuro */
-.modo-oscuro .btn,
+/* los botones del login (btn-algo) se quedan como estaban */
+.modo-oscuro .btn:not([class*="btn-"]),
 .modo-oscuro .hero-search button {
     color: #0f172a;
 }
