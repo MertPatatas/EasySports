@@ -18,6 +18,9 @@
 
     <!-- CSS personalizado -->
     <link rel="stylesheet" href="css/login.css">
+
+    <!-- CSS de accesibilidad -->
+    <link rel="stylesheet" href="css/accesibilidad.css">
 </head>
 
 <body>
@@ -237,11 +240,85 @@
 
     </main>
 
+<details id="accesibilidad">
+
+    <summary>♿ Accesibilidad</summary>
+
+    <div class="panel-accesibilidad">
+
+        <h2>Accesibilidad</h2>
+
+        <p>Tamaño del texto</p>
+
+        <div class="tamano-texto">
+
+            <button type="button" id="reducirTexto">A-</button>
+
+            <span id="porcentajeTexto" aria-live="polite">100%</span>
+
+            <button type="button" id="aumentarTexto">A+</button>
+
+        </div>
+
+        <label>
+            <input type="checkbox" id="modoOscuro">
+            Modo oscuro
+        </label>
+
+        <label>
+            <input type="checkbox" id="altoContraste">
+            Alto contraste
+        </label>
+
+        <label>
+            <input type="checkbox" id="modoFoco">
+            Modo foco
+        </label>
+
+        <label>
+            <input type="checkbox" id="lecturaBionica">
+            Lectura biónica
+        </label>
+
+        <label>
+            <input type="checkbox" id="resaltarEnlaces">
+            Resaltar enlaces
+        </label>
+
+        <label>
+            <input type="checkbox" id="reducirAnimaciones">
+            Reducir animaciones
+        </label>
+
+        <label>
+            <input type="checkbox" id="espaciadoTexto">
+            Aumentar espaciado
+        </label>
+
+        <button type="button" id="leerTexto">
+            Leer en voz alta
+        </button>
+
+        <button type="button" id="detenerLectura">
+            Detener lectura
+        </button>
+
+        <button type="button" id="restablecer">
+            Restablecer preferencias
+        </button>
+
+    </div>
+
+</details>
+
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- JavaScript personalizado -->
     <script src="js/login.js"></script>
+
+    <!-- JavaScript de accesibilidad -->
+    <script src="js/accesibilidad.js"></script>
 
 </body>
 </html>

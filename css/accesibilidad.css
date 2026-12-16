@@ -1,0 +1,293 @@
+/* MENÚ DE ACCESIBILIDAD */
+
+/* Posicionamos el menú en el lateral inferior derecho */
+#accesibilidad {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+}
+
+/* Botón para abrir el menú */
+
+#accesibilidad summary {
+    background-color: #10264a;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    list-style: none;
+}
+
+/* Panel desplegable */
+
+.panel-accesibilidad {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    width: 290px;
+    max-width: calc(100vw - 40px);
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: white;
+    color: #10264a;
+    border: 1px solid #cccccc;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000030;
+}
+
+.panel-accesibilidad h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* Opciones con checkbox */
+
+.panel-accesibilidad label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.panel-accesibilidad input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #22c55e;
+}
+
+/* Botones del panel */
+
+.panel-accesibilidad button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 5px 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.panel-accesibilidad button:hover {
+    background-color: #1d4ed8;
+}
+
+.tamano-texto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#restablecer {
+    width: 100%;
+    background-color: #475569;
+    margin-top: 15px;
+}
+
+
+/* AUMENTAR EL TAMAÑO DEL TEXTO */
+
+.texto-ampliado body {
+    font-size: 1rem;
+}
+
+.texto-ampliado input,
+.texto-ampliado button,
+.texto-ampliado select,
+.texto-ampliado textarea,
+.texto-ampliado .nav-link {
+    font-size: 1rem;
+}
+
+.texto-ampliado .presentacion p {
+    font-size: 1.2rem;
+}
+
+
+/* MODO OSCURO */
+
+.modo-oscuro {
+    --bg: #121212;
+    --card: #1e293b;
+    --navy: #ffffff;
+    --muted: #cbd5e1;
+    --blue: #93c5fd;
+    --line: #64748b;
+
+    background-color: #121212;
+    color: white;
+}
+
+/* Adaptamos las tarjetas y paneles de EasySports */
+
+.modo-oscuro .card,
+.modo-oscuro .panel,
+.modo-oscuro .side,
+.modo-oscuro .top,
+.modo-oscuro .dropdown,
+.modo-oscuro .chip,
+.modo-oscuro .tarjeta-login,
+.modo-oscuro .panel-accesibilidad {
+    background-color: #1e293b;
+    color: white;
+}
+
+.modo-oscuro input,
+.modo-oscuro textarea,
+.modo-oscuro select {
+    background-color: #1e293b;
+    color: white;
+}
+
+.modo-oscuro .subtitulo,
+.modo-oscuro .input-group-text,
+.modo-oscuro .boton-password {
+    color: #cbd5e1;
+}
+
+.modo-oscuro a {
+    color: #93c5fd;
+}
+
+
+/* ALTO CONTRASTE */
+
+.alto-contraste {
+    --bg: #000000;
+    --card: #000000;
+    --navy: #ffffff;
+    --muted: #ffffff;
+    --blue: #ffff00;
+    --line: #ffffff;
+
+    background-color: black;
+    color: white;
+}
+
+.alto-contraste .card,
+.alto-contraste .panel,
+.alto-contraste .side,
+.alto-contraste .top,
+.alto-contraste .dropdown,
+.alto-contraste .chip,
+.alto-contraste .tarjeta-login,
+.alto-contraste .panel-accesibilidad {
+    background-color: black;
+    color: white;
+    border-color: white;
+}
+
+.alto-contraste a,
+.alto-contraste .enlace,
+.alto-contraste .verde {
+    color: yellow;
+}
+
+.alto-contraste button:not(.boton-password) {
+    background-color: yellow;
+    color: black;
+}
+
+.alto-contraste input,
+.alto-contraste textarea,
+.alto-contraste select {
+    background-color: black;
+    color: white;
+    border: 1px solid white;
+}
+
+.alto-contraste .presentacion {
+    background-color: black;
+}
+
+
+/* MODO FOCO */
+
+/* Ocultamos únicamente elementos decorativos */
+
+.modo-foco .hero-motto,
+.modo-foco .side-note {
+    display: none;
+}
+
+/* Conservamos las imágenes deportivas */
+
+
+/* LECTURA BIÓNICA */
+
+.bionica {
+    font-weight: bold;
+}
+
+
+/* RESALTAR ENLACES */
+
+.resaltar-enlaces a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px;
+    font-weight: bold;
+}
+
+
+/* REDUCIR ANIMACIONES */
+
+.reducir-animaciones *,
+.modo-foco * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* ESPACIADO DEL TEXTO */
+
+.espaciado-texto main,
+.espaciado-texto aside {
+    letter-spacing: 1px;
+    word-spacing: 2px;
+    line-height: 1.8;
+}
+
+
+/* NAVEGACIÓN POR TECLADO */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 720px) {
+
+    #accesibilidad {
+        right: 10px;
+        bottom: 85px;
+    }
+
+    .panel-accesibilidad {
+        width: 270px;
+        padding: 15px;
+    }
+
+}
